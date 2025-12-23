@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>OBSERVATORIO PANZER · LIGA UBL (parodia)</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --ink:#e6eefc;
+      --muted:#9fb0ff;
+      --line:#223055;
+      --brand:#ef4444;
+      --brand2:#f59e0b;
+      --soft:#172554;
+      --warn:#1f2937;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 400px at 20% 0%, #1f2937 0%, transparent 60%),
+        radial-gradient(900px 400px at 80% 10%, #3f1d1d 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg), #020617);
+      color:var(--ink);
+    }
+    .wrap{max-width:980px; margin:0 auto; padding:22px 16px 48px;}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 16px; border:1px solid var(--line); border-radius:16px;
+      background:rgba(17,26,46,.85);
+      position:sticky; top:10px; z-index:3;
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{
+      width:42px; height:42px; border-radius:12px;
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      display:grid; place-items:center;
+      font-weight:900; color:#020617;
+    }
+    .brand h1{margin:0; font-size:14px}
+    .brand p{margin:2px 0 0; font-size:12px; color:#c7d2fe}
+    nav{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      background:var(--card);
+      border:1px solid var(--line);
+      color:var(--ink);
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .btn.primary{
+      background:linear-gradient(135deg, var(--brand), #b91c1c);
+      border-color:transparent;
+      color:#020617;
+    }
+    .hero{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1.3fr .7fr;
+      gap:16px;
+    }
+    @media(max-width:880px){.hero{grid-template-columns:1fr}}
+    .card{
+      background:rgba(17,26,46,.9);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+      box-shadow:0 16px 34px rgba(0,0,0,.45);
+    }
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 10px; border-radius:999px;
+      background:var(--soft);
+      border:1px solid var(--line);
+      font-size:12px; font-weight:800;
+      margin-bottom:10px;
+    }
+    .hero h2{margin:0 0 8px; font-size:32px; letter-spacing:-.5px}
+    .hero p{margin:0 0 14px; color:#c7d2fe; line-height:1.55}
+    .actions{display:flex; gap:10px; flex-wrap:wrap}
+
+    .grid{display:grid; gap:12px; margin-top:12px}
+    .stat{
+      background:#020617;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+    }
+    .stat strong{font-size:18px}
+    .stat span{display:block; color:#a5b4fc; font-size:12px}
+
+    .section{margin-top:16px}
+    .section h3{margin:0 0 10px}
+    .proj{border:1px solid var(--line); border-radius:16px; padding:14px; background:#020617}
+    .proj h4{margin:0 0 6px}
+    .proj p{margin:0; color:#c7d2fe; font-size:13px; line-height:1.45}
+
+    .list{display:grid; gap:10px}
+    .item{
+      display:flex; justify-content:space-between; gap:12px;
+      border:1px solid var(--line); border-radius:16px;
+      padding:12px; background:#020617;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background:linear-gradient(135deg, #020617, #111827);
+      color:#e6eefc;
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:900;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .toast{
+      position:fixed; left:50%; transform:translateX(-50%);
+      bottom:18px;
+      background:#020617; border:1px solid var(--line);
+      padding:12px 14px; border-radius:14px;
+      opacity:0; pointer-events:none;
+      transition:opacity .2s ease;
+    }
+    .toast.show{opacity:1}
+    footer{margin-top:18px; text-align:center; font-size:12px; color:#a5b4fc}
+  </style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo">PZ</div>
+    <div>
+      <h1>OBSERVATORIO PANZER</h1>
+      <p>LIGA UBL · seguimiento especial</p>
+    </div>
+  </div>
+  <nav>
+    <button class="btn" data-scroll="#situacion">Situación</button>
+    <button class="btn" data-scroll="#jabato">Caso JABATO</button>
+    <button class="btn primary" data-scroll="#acciones">Intervenir</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <section class="card">
+    <div class="kicker">⚠️ ALERTA · PANZER NERVIOSO</div>
+    <h2>El Grandullón de Jerez (alias <strong>El Panzer</strong>)</h2>
+    <p>
+      Detectado estado de <strong>nerviosismo avanzado</strong>.
+      Motivo principal: necesidad urgente de datos de <strong>JABATO</strong>
+      para calcular si le va a ganar o no en <strong>ROUVY</strong>.
+    </p>
+    <p>
+      Paralelamente, se observa una <strong>desaparición prolongada</strong>
+      de las competiciones oficiales de la <strong>LIGA UBL</strong>.
+    </p>
+    <div class="actions">
+      <button class="btn primary" id="btnDatos">Solicitar datos de JABATO</button>
+      <button class="btn" id="btnReaparicion">Localizar en LIGA UBL</button>
+    </div>
+  </section>
+
+  <aside class="card">
+    <h3>Indicadores críticos</h3>
+    <div class="grid">
+      <div class="stat">
+        <strong id="ansiedad">8</strong>
+        <span>Nivel de ansiedad (0–10)</span>
+      </div>
+      <div class="stat">
+        <strong id="consultas">5</strong>
+        <span>Consultas sobre JABATO hoy</span>
+      </div>
+      <div class="stat">
+        <strong id="ausencias">3</strong>
+        <span>Etapas ausentes LIGA UBL</span>
+      </div>
+      <div class="stat">
+        <strong id="excusa">FTP</strong>
+        <span>Excusa más usada</span>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section id="situacion" class="section card">
+  <h3>Situación actual</h3>
+  <div class="proj">
+    <h4>Diagnóstico</h4>
+    <p>
+      El Panzer muestra síntomas claros de:
+      “¿Tienes el peso de JABATO?”, “¿Qué vatios movió ayer?” y
+      “seguro que ha bajado el FTP”.
+    </p>
+  </div>
+</section>
+
+<section id="jabato" class="section card">
+  <h3>Caso JABATO</h3>
+  <div class="proj">
+    <p>
+      El sujeto conocido como <strong>JABATO</strong> sigue compitiendo con normalidad,
+      lo que incrementa el nerviosismo del Panzer, que requiere datos constantes
+      para justificar el resultado antes de competir.
+    </p>
+  </div>
+</section>
+
+<section id="acciones" class="section card">
+  <h3>Acciones recomendadas</h3>
+  <div class="list">
+    <div class="item">
+      <div>
+        <strong>Forzar inscripción en LIGA UBL</strong>
+        <div style="font-size:13px;color:#a5b4fc">Sin mirar rivales ni perfiles</div>
+      </div>
+      <button class="pill" data-action="inscribir">Ejecutar</button>
+    </div>
+    <div class="item">
+      <div>
+        <strong>Bloquear datos de JABATO</strong>
+        <div style="font-size:13px;color:#a5b4fc">Terapia de incertidumbre</div>
+      </div>
+      <button class="pill" data-action="bloquear">Aplicar</button>
+    </div>
+    <div class="item">
+      <div>
+        <strong>Enviar mensaje motivacional</strong>
+        <div style="font-size:13px;color:#a5b4fc">“Corre y luego hablamos”</div>
+      </div>
+      <button class="pill" data-action="mensaje">Enviar</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> OBSERVATORIO PANZER · Web parodia LIGA UBL · No datos reales
+</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+let ansiedad=8, consultas=5, ausencias=3;
+
+function toast(msg){
+  const t=$("#toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(window._t);
+  window._t=setTimeout(()=>t.classList.remove("show"),2600);
+}
+function refresh(){
+  $("#ansiedad").textContent=ansiedad;
+  $("#consultas").textContent=consultas;
+  $("#ausencias").textContent=ausencias;
+}
+refresh();
+
+$("#btnDatos").onclick=()=>{
+  toast("Datos solicitados… JABATO sigue fuerte. Nervios +1.");
+  ansiedad=clamp(ansiedad+1,0,10);
+  consultas=clamp(consultas+1,0,20);
+  refresh();
+};
+$("#btnReaparicion").onclick=()=>{
+  toast("Búsqueda en LIGA UBL… Panzer visto conectado pero sin inscribirse.");
+};
+
+document.querySelectorAll("[data-action]").forEach(b=>{
+  b.onclick=()=>{
+    const a=b.getAttribute("data-action");
+    if(a==="inscribir"){
+      toast("Inscripción forzada. Excusas anuladas.");
+      ausencias=clamp(ausencias-1,0,20);
+      ansiedad=clamp(ansiedad-1,0,10);
+    }
+    if(a==="bloquear"){
+      toast("Datos de JABATO ocultos. Terapia aplicada.");
+      consultas=clamp(consultas-2,0,20);
+      ansiedad=clamp(ansiedad-1,0,10);
+    }
+    if(a==="mensaje"){
+      toast("Mensaje enviado: ‘Deja de mirar y dale’.");
+      ansiedad=clamp(ansiedad-1,0,10);
+    }
+    refresh();
+  }
+});
+
+$("#year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
